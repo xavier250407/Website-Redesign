@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bank help in your language</title>
+<meta name="claude:search" content="A phone-first student concept website that helps work permit holders in Singapore fix common POSB card and digibank problems in their own language, so they can avoid an unnecessary branch visit. People pick English, Bengali, Tamil, Chinese or Burmese, choose a problem, and follow illustrated step cards with read-aloud, scam tips and a call-first option. It is a simple mobile help centre, like a multilingual FAQ or self-service guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1022);--ink:light-dark(#0d1530,#eef1fb);--mute:light-dark(#4a5576,#a9b2cf);
+--blue:#1f4fd8;--blue2:light-dark(#e7eeff,#17204a);--red:#f0452f;--sun:#ffc93c;--line:light-dark(#d8def0,#27315c);
+--card:light-dark(#ffffff,#121a38);--ok:light-dark(#11753f,#5fd49a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;background:light-dark(#dfe6fb,#060918)}
+body{margin:0;color:var(--ink);font:17px/1.55 Figtree,"Noto Sans","Noto Sans Bengali","Noto Sans Tamil","Noto Sans SC","PingFang SC","Microsoft YaHei","Noto Sans Myanmar","Myanmar Text",system-ui,sans-serif;overflow-x:clip}
+.app{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;box-shadow:0 0 0 1px var(--line)}
+button{font:inherit;color:inherit;cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3{line-height:1.12;margin:0}
+.band{padding:28px max(18px,env(safe-area-inset-left,0px)) 28px max(18px,env(safe-area-inset-right,0px))}
+.ribbon{background:var(--sun);color:#1b1400;font-size:13px;font-weight:700;padding:7px 18px;line-height:1.35;padding-top:max(7px,env(safe-area-inset-top,0px))}
+header{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
+.top{display:flex;align-items:center;gap:10px;padding:12px 18px 6px}
+.mark{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.top b{font-size:18px;font-weight:800;line-height:1.2}
+.top small{display:block;font-size:13px;color:#cdd9ff;font-weight:500}
+.langs{display:flex;gap:8px;overflow-x:auto;padding:6px 18px 12px;scrollbar-width:none}
+.langs::-webkit-scrollbar{display:none}
+.langs button{flex:1 0 auto;min-height:44px;padding:4px 11px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;font-size:16px;line-height:1.2}
+.langs button small{display:block;font-size:11px;font-weight:500;opacity:.8}
+.langs button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.hero{padding:22px 18px 22px;background:var(--blue2)}
+.hero h1{font-size:clamp(34px,9.5vw,46px);font-weight:800;line-height:1.05}
+.hero p{margin:10px 0 0;font-size:18px;color:var(--mute)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--red);color:#fff;font-weight:800;font-size:18px;text-decoration:none}
+/* tasks */
+.sec{padding-top:22px}
+.sec h2{font-size:clamp(26px,7vw,32px);font-weight:800;margin-bottom:14px}
+.tasks{display:grid;gap:12px}
+.task{display:grid;grid-template-columns:52px minmax(0,1fr) 20px;gap:14px;align-items:center;width:100%;text-align:left;padding:14px;border-radius:18px;border:2px solid var(--line);background:var(--card);min-height:84px}
+.task:active{transform:scale(.985)}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--blue2)}
+.task b{display:block;font-size:18px;line-height:1.3;font-weight:700}
+.tag{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.tag.phone{background:light-dark(#e2f6ea,#123522);color:var(--ok)}
+.tag.atm{background:light-dark(#fff3d1,#3a2e08);color:light-dark(#7a5400,#ffd66b)}
+.tag.branch{background:light-dark(#ffe3df,#3d1510);color:light-dark(#b0230f,#ff8f7f)}
+/* bands */
+.scam{background:var(--red);color:#fff}
+.scam ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.scam li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;font-size:17px;font-weight:600}
+.scam li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:#fff;color:var(--red);font-weight:800;display:grid;place-items:center}
+.free ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.free li{background:var(--blue2);border-radius:16px;padding:14px 16px}
+.call{display:block;margin-top:14px;text-align:center}
+.call small{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.branch{background:#0d1530;color:#fff}
+.branch ul{margin:0 0 12px;padding-left:20px;color:#d7defa}
+.branch p{margin:0;color:#fff;font-weight:700}
+.share{background:var(--sun);color:#1b1400}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 160px}
+.btn{min-height:52px;border-radius:14px;border:2px solid #1b1400;background:transparent;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;padding:6px 12px;text-align:center}
+.btn.dark{background:#1b1400;color:var(--sun)}
+.toast{margin:10px 0 0;font-weight:700;min-height:1.5em}
+/* reviewer */
+.rev{background:var(--bg)}
+.rev summary{cursor:pointer;font-weight:800;font-size:20px;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--blue)}
+:root[data-theme=dark] .rev summary{color:#9db5ff}
+.rev h3{font-size:19px;margin:22px 0 10px}
+.rev p,.rev li{font-size:16px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.big div{background:var(--blue2);border-radius:14px;padding:12px}
+.big b{display:block;font-size:34px;line-height:1;font-weight:800;color:var(--red)}
+.big span{font-size:14px;color:var(--mute);display:block;margin-top:6px;line-height:1.35}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:15px}
+.bar i{display:block;height:10px;border-radius:6px;background:var(--blue);margin-top:4px}
+.bar.hot i{background:var(--red)}
+.bar em{font-style:normal;font-weight:800;text-align:right}
+.src{font-size:13px;color:var(--mute);margin-top:8px}
+code{font-size:14px;overflow-wrap:anywhere;background:var(--blue2);padding:1px 5px;border-radius:5px}
+footer{background:var(--blue);color:#dfe7ff;font-size:14px;padding:22px 18px calc(28px + env(safe-area-inset-bottom,0px))}
+footer a{color:#fff}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(5,9,24,.55)}
+.sheet.open{display:block}
+.panel{position:absolute;inset:0;max-width:480px;margin:0 auto;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.bar2{position:sticky;top:0;z-index:2;background:var(--blue);color:#fff;display:flex;align-items:center;gap:6px;padding:max(8px,env(safe-area-inset-top,0px)) 10px 8px}
+.bar2 button{min-height:44px;background:none;border:0;color:#fff;font-weight:700;display:flex;align-items:center;gap:4px;padding:0 8px}
+.bar2 .sp{flex:1}
+.pin{padding:20px 18px 32px;display:grid;gap:18px}
+.pin h2{font-size:clamp(28px,8vw,36px);font-weight:800}
+.video{position:relative;aspect-ratio:9/12;max-height:430px;border-radius:20px;overflow:hidden;background:#0d1530;color:#fff;display:grid;place-items:center;text-align:center}
+.video svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.video .play{position:relative;display:grid;justify-items:center;gap:8px;padding:16px}
+.video .play span.c{width:76px;height:76px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.video .play b{font-size:20px}
+.video .play small{font-size:14px;color:#cdd9ff}
+.video .note{position:absolute;left:12px;right:12px;bottom:10px;font-size:13px;color:#cdd9ff}
+.where{display:flex;gap:12px;align-items:center;background:var(--blue2);border-radius:16px;padding:12px 14px}
+.where svg{width:26px;height:26px;flex:none}
+.where small{display:block;color:var(--mute);font-size:14px}
+.where b{font-size:17px}
+.need{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.need label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:17px;border:2px solid var(--line);border-radius:12px;padding:6px 12px}
+.need input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.need input:checked+span{text-decoration:line-through;color:var(--mute)}
+.stepbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.stepbar h3{font-size:20px}
+.listen{min-height:44px;border-radius:999px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font-weight:800;padding:4px 14px;display:flex;align-items:center;gap:6px}
+:root[data-theme=dark] .listen{color:#9db5ff;border-color:#9db5ff}
+.listen[aria-pressed=true]{background:var(--blue);color:#fff}
+.steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:4px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.step{flex:0 0 88%;scroll-snap-align:start;background:var(--blue);color:#fff;border-radius:20px;padding:18px;min-height:190px;display:flex;flex-direction:column;gap:12px}
+.step .n{font-weight:800;font-size:15px;color:#cdd9ff}
+.step p{margin:0;font-size:20px;line-height:1.4;font-weight:600}
+.step.last{background:var(--ok);color:#fff}
+.dots{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.dots .d{display:flex;gap:6px}
+.dots .d i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots .d i.on{background:var(--blue);width:22px;border-radius:6px}
+.nav{display:flex;gap:8px}
+.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center}
+.tip,.warn{border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:16px}
+.tip{background:light-dark(#fff3d1,#3a2e08);color:light-dark(#4a3300,#ffe3a0)}
+.warn{background:light-dark(#ffe3df,#3d1510);color:light-dark(#8a1a0b,#ffb4a8);font-weight:700}
+.fb{border-top:2px solid var(--line);padding-top:16px}
+.fb p{margin:0 0 10px;font-weight:800;font-size:18px}
+.fb .y{background:var(--blue);color:#fff;border-color:var(--blue)}
+.fb .n2{border-color:var(--blue);color:var(--blue)}
+:root[data-theme=dark] .fb .n2{border-color:#9db5ff;color:#9db5ff}
+.ok{color:var(--ok);font-weight:800;margin:0}
+.hidden{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="ribbon" id="concept">Student concept by Ngee Ann Polytechnic students. Not an official POSB website.</div>
+<header>
+<div class="top">
+<span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f4fd8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></span>
+<div><b data-t="title">Help in your language</b><small>POSB card and digibank help · concept</small></div>
+</div>
+<nav class="langs" id="langs" aria-label="Language"></nav>
+</header>
+
+<main>
+<section class="hero">
+<h1 data-t="title">Help in your language</h1>
+<p data-t="sub">Fix card and app problems on your phone. No queue.</p>
+</section>
+
+
+
+<section class="band sec" id="tasks" aria-labelledby="th">
+<h2 id="th" data-t="chooseTask">What do you need help with?</h2>
+<div class="tasks" id="tasklist"></div>
+</section>
+
+<section class="band scam" aria-labelledby="sh">
+<h2 id="sh" style="font-size:28px;font-weight:800;margin-bottom:14px" data-t="scamT">Stay safe from scams</h2>
+<ol id="scam"></ol>
+</section>
+
+<section class="band free" aria-labelledby="fh">
+<h2 id="fh" style="font-size:28px;font-weight:800;margin-bottom:14px" data-t="freeT">Free help without the branch</h2>
+<ul id="free"></ul>
+<div class="call"><a class="cta" href="tel:18003396666" data-t="call">Call POSB: 1800 339 6666</a><small>1800 339 6666</small></div>
+</section>
+
+<section class="band branch" aria-labelledby="bh">
+<h2 id="bh" style="font-size:26px;font-weight:800;margin-bottom:12px" data-t="branchT">These need the branch</h2>
+<ul id="blist"></ul>
+<p data-t="bring">Bring your passport, work permit and card.</p>
+</section>
+
+<section class="band share" aria-labelledby="shh">
+<h2 id="shh" style="font-size:26px;font-weight:800;margin-bottom:14px" data-t="shareT">Help a friend skip the queue</h2>
+<div class="row">
+<a class="btn dark" id="wa" href="#" target="_blank" rel="noopener" data-t="shareB">Share on WhatsApp</a>
+<button class="btn" id="copy" type="button" data-t="copyB">Copy link</button>
+</div>
+<p class="toast" id="toast" role="status"></p>
+</section>
+
+<section class="band rev" lang="en">
+<details id="revd">
+<summary>About this concept (for DBS reviewers)</summary>
+<p>The Kaki Bukit branch for Work Permit Holders sees about 600 walk-ins a day but can serve about 400. Our interviews at the branch show that many of these visits are for tasks that existing self-service already covers. This page is the outreach layer that points each worker to the right self-service route, in their language, before they travel.</p>
+<h3>What we found at the branch</h3>
+<div class="big">
+<div><b>50%</b><span>came to activate or replace a card (14 of 28)</span></div>
+<div><b>43%</b><span>came because they did not know another way (6 of 14 who answered)</span></div>
+<div><b>68%</b><span>knew none of the existing support, such as workshops or Digi Ambassadors (19 of 28)</span></div>
+<div><b>75%</b><span>already use digibank, but only 1 of 19 had used it to update details</span></div>
+</div>
+<p>89% felt the branch was unavoidable, yet most of their reasons (card activation, replacement, login, transfers, updating details) have a phone or ATM route. The gap is awareness and confidence, not the app itself.</p>
+<h3>Why they came (multi-select, n = 28)</h3>
+<p class="src" style="margin:0 0 8px">Red: a phone or ATM route already exists. Blue: usually needs staff.</p>
+<div class="bars" id="bars"></div>
+<h3>Where to reach them (n = 26)</h3>
+<div class="bars" id="bars2"></div>
+<p class="src">Source: team interviews at the Kaki Bukit branch, 4 Nov 2026, N = 28 work permit holders (Bangladesh, China, India, Malaysia, Myanmar); visit volumes from the DBS project brief. Small sample: treat as directional.</p>
+<h3>How the page cuts avoidable visits</h3>
+<ol>
+<li><b>QR on the card mailer and PIN letter</b> opens the matching task in the worker's language, for example <code id="ex1">#bn-activate</code> or <code id="ex2">#zh-replace</code>.</li>
+<li><b>Every problem is labelled</b> phone, ATM or branch, so people know before they take time off work.</li>
+<li><b>One-minute videos</b> with a native voice show the real screens (AI-made, see below), plus read-aloud for people who prefer listening.</li>
+<li><b>Call first</b> for branch-only cases (locked account, scams), so a trip is only made when it is truly needed.</li>
+<li><b>Shared where workers already are:</b> WhatsApp groups, Facebook, TikTok and dormitory posters, not only the bank's own channels.</li>
+<li><b>Measured without personal data:</b> each "Did this solve your problem?" tap is an anonymous count of visits avoided, in line with PDPA. On this phone: <b id="cnt">0 solved, 0 needed help</b>.</li>
+</ol>
+<h3>Not in scope</h3>
+<p>The page does not change the digibank app, collect names, phone numbers, card numbers or PINs, and keeps in-person help for tasks that need it.</p>
+</details>
+</section>
+</main>
+
+<footer>
+<p style="margin:0 0 8px;font-weight:700" data-t="concept">Student concept by Ngee Ann Polytechnic students. Not an official POSB website.</p>
+<p style="margin:0">Diploma in Banking &amp; Finance, Digital Marketing for Financial Services group project, Oct 2026 semester. Steps are based on public POSB information and should be checked against <a href="https://www.posb.com.sg" rel="noopener">posb.com.sg</a> before real use. Translations need a native-speaker check.</p>
+</footer>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dt">
+<div class="panel" id="panel">
+<div class="bar2">
+<button type="button" id="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg><span data-t="back">All problems</span></button>
+<span class="sp"></span>
+<button type="button" id="share2" aria-label="Share"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+</div>
+<div class="pin" id="detail"></div>
+</div>
+</div>
+
+<script>
+{
+const T = {
+      en: { title: "Help in your language", sub: "Fix card and app problems on your phone. No queue.", chooseLang: "Choose your language", chooseTask: "What do you need help with?", watch: "Watch the video", videoNote: "1 min · voice in your language", needT: "You need", whereT: "Where", stepsT: "Steps", back: "All problems", safety: "POSB will never ask for your PIN or OTP. Never share them with anyone.", trust: "Real POSB page. Check the address starts with posb.com.sg", solved: "Did this solve your problem?", yes: "Yes", no: "No, I need help", thanks: "Thank you! Tell your friends about this page.", helpT: "Still need help?", call: "Call POSB: 1800 339 6666", branchT: "These need the branch", branchL: ["Account locked or frozen", "Closing your account", "Lost your phone and SIM card", "Scam, or money missing"], bring: "Bring your passport, work permit and card.", branchIntro: "We need to check this with you in person. Call first. It may save you a trip." },
+      bn: { title: "আপনার ভাষায় সাহায্য", sub: "কার্ড ও অ্যাপের সমস্যা ফোনেই সমাধান করুন। লাইনে দাঁড়াতে হবে না।", chooseLang: "আপনার ভাষা বেছে নিন", chooseTask: "কোন বিষয়ে সাহায্য দরকার?", watch: "ভিডিও দেখুন", videoNote: "১ মিনিট · বাংলায়", needT: "যা লাগবে", whereT: "কোথায়", stepsT: "ধাপগুলো", back: "সব সমস্যা", safety: "POSB কখনো আপনার PIN বা OTP চাইবে না। কাউকে দেবেন না।", trust: "আসল POSB পেজ। ঠিকানা posb.com.sg দিয়ে শুরু কিনা দেখুন", solved: "আপনার সমস্যার সমাধান হয়েছে?", yes: "হ্যাঁ", no: "না, সাহায্য দরকার", thanks: "ধন্যবাদ! বন্ধুদের এই পেজের কথা বলুন।", helpT: "আরও সাহায্য দরকার?", call: "POSB-কে কল করুন: 1800 339 6666", branchT: "এগুলোর জন্য ব্রাঞ্চে যেতে হবে", branchL: ["অ্যাকাউন্ট লক বা ফ্রিজ", "অ্যাকাউন্ট বন্ধ করা", "ফোন ও সিম হারিয়েছেন", "প্রতারণা বা টাকা উধাও"], bring: "পাসপোর্ট, ওয়ার্ক পারমিট ও কার্ড সাথে আনুন।", branchIntro: "এটা সরাসরি যাচাই করতে হবে। আগে কল করুন, হয়তো আসতে হবে না।" },
+      ta: { title: "உங்கள் மொழியில் உதவி", sub: "கார்டு, ஆப் பிரச்சனைகளை போனிலேயே தீர்க்கலாம். வரிசையில் நிற்க வேண்டாம்.", chooseLang: "உங்கள் மொழியைத் தேர்ந்தெடுங்கள்", chooseTask: "எதற்கு உதவி வேண்டும்?", watch: "வீடியோவைப் பாருங்கள்", videoNote: "1 நிமிடம் · தமிழில்", needT: "தேவையானவை", whereT: "எங்கே", stepsT: "படிகள்", back: "எல்லா பிரச்சனைகளும்", safety: "POSB உங்கள் PIN அல்லது OTP-ஐ ஒருபோதும் கேட்காது. யாரிடமும் சொல்லாதீர்கள்.", trust: "உண்மையான POSB பக்கம். முகவரி posb.com.sg என்று தொடங்குகிறதா பாருங்கள்", solved: "உங்கள் பிரச்சனை தீர்ந்ததா?", yes: "ஆம்", no: "இல்லை, உதவி வேண்டும்", thanks: "நன்றி! நண்பர்களிடம் இந்தப் பக்கத்தைப் பற்றிச் சொல்லுங்கள்.", helpT: "இன்னும் உதவி வேண்டுமா?", call: "POSB-ஐ அழையுங்கள்: 1800 339 6666", branchT: "இவற்றுக்கு கிளைக்கு வர வேண்டும்", branchL: ["கணக்கு லாக் அல்லது முடக்கம்", "கணக்கை மூடுவது", "போன், சிம் தொலைந்தது", "மோசடி அல்லது பணம் காணவில்லை"], bring: "பாஸ்போர்ட், வேலை அனுமதி, கார்டு கொண்டு வாருங்கள்.", branchIntro: "இதை நேரில் சரிபார்க்க வேண்டும். முதலில் அழையுங்கள், வர வேண்டியிருக்காது." },
+      zh: { title: "用您的语言获取帮助", sub: "在手机上解决银行卡和App问题，不用排队。", chooseLang: "请选择语言", chooseTask: "您需要什么帮助？", watch: "观看视频", videoNote: "1分钟 · 中文配音", needT: "需要准备", whereT: "在哪里办", stepsT: "步骤", back: "所有问题", safety: "POSB绝不会向您索取PIN或OTP。不要告诉任何人。", trust: "真正的POSB网页，请确认网址以 posb.com.sg 开头", solved: "问题解决了吗？", yes: "解决了", no: "没有，我需要帮助", thanks: "谢谢！请把这个网页告诉朋友。", helpT: "还需要帮助？", call: "致电POSB：1800 339 6666", branchT: "以下情况需要到分行办理", branchL: ["账户被锁或冻结", "关闭账户", "手机和SIM卡丢失", "被骗或钱不见了"], bring: "请携带护照、工作准证和银行卡。", branchIntro: "这需要当面核实。请先打电话，也许不用跑一趟。" },
+      my: { title: "သင့်ဘာသာစကားဖြင့် အကူအညီ", sub: "ကတ်နှင့် အက်ပ် ပြဿနာများကို ဖုန်းဖြင့် ဖြေရှင်းပါ။ တန်းစီစရာမလို။", chooseLang: "ဘာသာစကား ရွေးပါ", chooseTask: "ဘာအကူအညီ လိုပါသလဲ?", watch: "ဗီဒီယို ကြည့်ပါ", videoNote: "၁ မိနစ် · မြန်မာဘာသာဖြင့်", needT: "လိုအပ်သည်များ", whereT: "ဘယ်မှာလဲ", stepsT: "အဆင့်များ", back: "ပြဿနာအားလုံး", safety: "POSB သည် သင့် PIN သို့မဟုတ် OTP ကို ဘယ်တော့မှ မမေးပါ။ မည်သူ့ကိုမျှ မပေးပါနှင့်။", trust: "စစ်မှန်သော POSB စာမျက်နှာ။ လိပ်စာ posb.com.sg ဖြင့် စသလား စစ်ပါ", solved: "ပြဿနာ ပြေလည်သွားပြီလား?", yes: "ဟုတ်ကဲ့", no: "မပြေလည်ပါ၊ အကူအညီလိုသည်", thanks: "ကျေးဇူးတင်ပါသည်! သူငယ်ချင်းများကို ဤစာမျက်နှာအကြောင်း ပြောပြပါ။", helpT: "အကူအညီ ထပ်လိုပါသလား?", call: "POSB ကို ဖုန်းဆက်ပါ: 1800 339 6666", branchT: "ဤကိစ္စများအတွက် ဘဏ်ခွဲသို့ လာရန်လိုသည်", branchL: ["အကောင့် ပိတ်ခံရ/ရပ်ဆိုင်းခံရ", "အကောင့် ပိတ်ခြင်း", "ဖုန်းနှင့် ဆင်းကတ် ပျောက်", "လိမ်လည်ခံရ သို့မဟုတ် ငွေပျောက်"], bring: "ပတ်စပို့၊ အလုပ်ပါမစ်နှင့် ကတ် ယူလာပါ။", branchIntro: "ဤကိစ္စကို လူကိုယ်တိုင် စစ်ဆေးရန်လိုသည်။ အရင်ဖုန်းဆက်ပါ၊ လာစရာမလိုတော့နိုင်ပါ။" }
+    };
+    const K = {
+      activate: { icon: "M3 6h18v12H3z M3 10h18 M7 15h4", tint: "#E6EDF8", ink: "#0B2F6B",
+        en: { title: "Activate my new card", where: "Any POSB or DBS ATM", need: ["Your new card", "PIN letter (separate envelope)", "Passport number", "Date of birth"], steps: ["Go to any POSB or DBS ATM and insert your new card.", "Enter the temporary PIN from your PIN letter.", "Follow the screen to set your own new PIN.", "Done. Your card works now. Keep your PIN secret."], tip: "No PIN letter? It may have gone to your employer. Ask them first." },
+        bn: { title: "নতুন কার্ড চালু করুন", where: "যেকোনো POSB বা DBS এটিএম", need: ["নতুন কার্ড", "PIN চিঠি (আলাদা খামে)", "পাসপোর্ট নম্বর", "জন্ম তারিখ"], steps: ["যেকোনো POSB বা DBS এটিএম-এ নতুন কার্ড ঢোকান।", "PIN চিঠির অস্থায়ী PIN দিন।", "স্ক্রিনের নির্দেশ মেনে নিজের নতুন PIN সেট করুন।", "হয়ে গেছে। কার্ড এখন চালু। PIN গোপন রাখুন।"], tip: "PIN চিঠি পাননি? হয়তো মালিকের ঠিকানায় গেছে। আগে তাদের জিজ্ঞেস করুন।" },
+        ta: { title: "புதிய கார்டை ஆக்டிவேட் செய்ய", where: "எந்த POSB அல்லது DBS ATM-லும்", need: ["புதிய கார்டு", "PIN கடிதம் (தனி உறை)", "பாஸ்போர்ட் எண்", "பிறந்த தேதி"], steps: ["எந்த POSB/DBS ATM-லும் புதிய கார்டைச் செருகுங்கள்.", "PIN கடிதத்தில் உள்ள தற்காலிக PIN-ஐ உள்ளிடுங்கள்.", "திரையில் சொல்வது போல் உங்கள் புதிய PIN-ஐ அமையுங்கள்.", "முடிந்தது. கார்டு இப்போது வேலை செய்யும். PIN-ஐ ரகசியமாக வையுங்கள்."], tip: "PIN கடிதம் வரவில்லையா? உங்கள் முதலாளி முகவரிக்குப் போயிருக்கலாம். முதலில் அவரிடம் கேளுங்கள்." },
+        zh: { title: "激活新银行卡", where: "任何POSB或DBS提款机", need: ["新银行卡", "PIN密码信（另一个信封）", "护照号码", "出生日期"], steps: ["到任何POSB或DBS提款机，插入新卡。", "输入密码信上的临时PIN。", "按屏幕提示设置您自己的新PIN。", "完成！银行卡可以使用了。请保密您的PIN。"], tip: "没收到密码信？可能寄到了雇主那里，请先问雇主。" },
+        my: { title: "ကတ်အသစ် အသက်သွင်းရန်", where: "POSB သို့မဟုတ် DBS ATM မည်သည့်စက်မဆို", need: ["ကတ်အသစ်", "PIN စာ (သီးခြားစာအိတ်)", "ပတ်စပို့ နံပါတ်", "မွေးနေ့"], steps: ["POSB/DBS ATM တွင် ကတ်အသစ်ကို ထည့်ပါ။", "PIN စာပါ ယာယီ PIN ကို ရိုက်ထည့်ပါ။", "မျက်နှာပြင်အတိုင်း သင့် PIN အသစ် သတ်မှတ်ပါ။", "ပြီးပါပြီ။ ကတ်ကို သုံးနိုင်ပါပြီ။ PIN ကို လျှို့ဝှက်ထားပါ။"], tip: "PIN စာ မရသေးဘူးလား? အလုပ်ရှင်ထံ ရောက်နေနိုင်သည်။ အရင်မေးပါ။" } },
+      replace: { icon: "M4 4v6h6 M20 20v-6h-6 M5.5 15a7 7 0 0 0 12 2.5 M18.5 9a7 7 0 0 0-12-2.5", tint: "#E6EDF8", ink: "#0B2F6B",
+        en: { title: "Card expired, damaged or lost", where: "digibank app", need: ["digibank login", "Your correct mailing address"], steps: ["Lost card? Lock it first: in digibank, open Payment Controls and lock the card.", "In digibank, tap Cards and choose your card.", "Tap Replace card and follow the steps.", "Your new card comes by post. Then activate it at an ATM."], tip: "Moved house? Update your address first, or the card goes to the old place." },
+        bn: { title: "কার্ডের মেয়াদ শেষ, নষ্ট বা হারিয়ে গেছে", where: "digibank অ্যাপ", need: ["digibank লগইন", "সঠিক ঠিকানা"], steps: ["কার্ড হারালে আগে লক করুন: digibank-এ Payment Controls খুলে কার্ড লক করুন।", "digibank-এ Cards চাপুন, আপনার কার্ড বেছে নিন।", "Replace card চাপুন এবং ধাপগুলো মেনে চলুন।", "নতুন কার্ড ডাকে আসবে। তারপর এটিএম-এ চালু করুন।"], tip: "বাসা বদলেছেন? আগে ঠিকানা আপডেট করুন, নইলে কার্ড পুরনো ঠিকানায় যাবে।" },
+        ta: { title: "கார்டு காலாவதி, சேதம் அல்லது தொலைந்தது", where: "digibank ஆப்", need: ["digibank லாகின்", "சரியான முகவரி"], steps: ["கார்டு தொலைந்ததா? முதலில் digibank-ல் Payment Controls திறந்து கார்டை லாக் செய்யுங்கள்.", "digibank-ல் Cards தட்டி, உங்கள் கார்டைத் தேர்ந்தெடுங்கள்.", "Replace card தட்டி, படிகளைப் பின்பற்றுங்கள்.", "புதிய கார்டு தபாலில் வரும். பிறகு ATM-ல் ஆக்டிவேட் செய்யுங்கள்."], tip: "வீடு மாறினீர்களா? முதலில் முகவரியை மாற்றுங்கள், இல்லையென்றால் கார்டு பழைய முகவரிக்குப் போகும்." },
+        zh: { title: "卡过期、损坏或丢失", where: "digibank App", need: ["digibank登录", "正确的邮寄地址"], steps: ["卡丢了？先锁卡：在digibank打开Payment Controls锁住银行卡。", "在digibank点Cards，选择您的卡。", "点Replace card，按步骤操作。", "新卡会邮寄给您，收到后到提款机激活。"], tip: "搬家了？请先更新地址，否则新卡会寄到旧地址。" },
+        my: { title: "ကတ် သက်တမ်းကုန်၊ ပျက်စီး သို့မဟုတ် ပျောက်", where: "digibank အက်ပ်", need: ["digibank ဝင်ရောက်ခွင့်", "မှန်ကန်သော လိပ်စာ"], steps: ["ကတ်ပျောက်လျှင် အရင်ပိတ်ပါ- digibank တွင် Payment Controls ဖွင့်ပြီး ကတ်ကို lock လုပ်ပါ။", "digibank တွင် Cards ကိုနှိပ်ပြီး သင့်ကတ် ရွေးပါ။", "Replace card ကိုနှိပ်ပြီး အဆင့်များအတိုင်း လုပ်ပါ။", "ကတ်အသစ် စာတိုက်မှ ရောက်လာမည်။ ပြီးလျှင် ATM တွင် အသက်သွင်းပါ။"], tip: "အိမ်ပြောင်းထားလျှင် လိပ်စာကို အရင်ပြင်ပါ။ မဟုတ်လျှင် ကတ်သည် လိပ်စာဟောင်းသို့ ရောက်သွားမည်။" } },
+      login: { icon: "M6 11h12v10H6z M9 11V7a3 3 0 0 1 6 0v4 M12 15v2", tint: "#E6EDF8", ink: "#0B2F6B",
+        en: { title: "Can't log in to digibank", where: "digibank app", need: ["Your POSB card", "Your card PIN"], steps: ["Open digibank. On the login screen, tap Forgot User ID / PIN.", "Enter your card number and card PIN to show it is you.", "Set a new digibank PIN.", "Log in again with your new PIN."], tip: "Never let anyone else log in for you, even a friend." },
+        bn: { title: "digibank-এ লগইন করতে পারছেন না", where: "digibank অ্যাপ", need: ["আপনার POSB কার্ড", "কার্ডের PIN"], steps: ["digibank খুলুন। লগইন স্ক্রিনে Forgot User ID / PIN চাপুন।", "কার্ড নম্বর ও কার্ডের PIN দিয়ে পরিচয় যাচাই করুন।", "নতুন digibank PIN সেট করুন।", "নতুন PIN দিয়ে আবার লগইন করুন।"], tip: "বন্ধু হলেও কাউকে আপনার হয়ে লগইন করতে দেবেন না।" },
+        ta: { title: "digibank-ல் லாகின் செய்ய முடியவில்லை", where: "digibank ஆப்", need: ["உங்கள் POSB கார்டு", "கார்டு PIN"], steps: ["digibank-ஐத் திறந்து, லாகின் திரையில் Forgot User ID / PIN தட்டுங்கள்.", "கார்டு எண், கார்டு PIN உள்ளிட்டு உறுதிப்படுத்துங்கள்.", "புதிய digibank PIN அமையுங்கள்.", "புதிய PIN-உடன் மீண்டும் லாகின் செய்யுங்கள்."], tip: "நண்பராக இருந்தாலும், யாரையும் உங்களுக்காக லாகின் செய்ய விடாதீர்கள்." },
+        zh: { title: "无法登录digibank", where: "digibank App", need: ["您的POSB银行卡", "银行卡PIN"], steps: ["打开digibank，在登录页点Forgot User ID / PIN。", "输入卡号和银行卡PIN验证身份。", "设置新的digibank PIN。", "用新PIN重新登录。"], tip: "即使是朋友，也不要让别人替您登录。" },
+        my: { title: "digibank သို့ ဝင်မရ", where: "digibank အက်ပ်", need: ["သင့် POSB ကတ်", "ကတ် PIN"], steps: ["digibank ဖွင့်ပါ။ ဝင်ရောက်ရန် မျက်နှာပြင်တွင် Forgot User ID / PIN ကိုနှိပ်ပါ။", "ကတ်နံပါတ်နှင့် ကတ် PIN ထည့်၍ သင်ဖြစ်ကြောင်း အတည်ပြုပါ။", "digibank PIN အသစ် သတ်မှတ်ပါ။", "PIN အသစ်ဖြင့် ပြန်ဝင်ပါ။"], tip: "သူငယ်ချင်းဖြစ်စေ မည်သူ့ကိုမျှ သင့်ကိုယ်စား ဝင်ခွင့်မပေးပါနှင့်။" } },
+      update: { icon: "M8 2h8v20H8z M11 18h2", tint: "#E6EDF8", ink: "#0B2F6B",
+        en: { title: "New phone number or new passport", where: "digibank app, or a Video Teller Machine (VTM)", need: ["digibank login", "New passport (if changed)"], steps: ["Open digibank and tap More.", "Tap Update Particulars.", "Choose what to change: mobile number, address or passport.", "Check and tap Confirm. You get an SMS when it is done."], tip: "Lost your old phone number? Use a VTM with your passport. You can talk to POSB staff on video." },
+        bn: { title: "নতুন ফোন নম্বর বা নতুন পাসপোর্ট", where: "digibank অ্যাপ, বা ভিডিও টেলার মেশিন (VTM)", need: ["digibank লগইন", "নতুন পাসপোর্ট (যদি বদলে থাকে)"], steps: ["digibank খুলে More চাপুন।", "Update Particulars চাপুন।", "কী বদলাবেন বেছে নিন: মোবাইল নম্বর, ঠিকানা বা পাসপোর্ট।", "দেখে Confirm চাপুন। হয়ে গেলে SMS আসবে।"], tip: "পুরনো নম্বর নেই? পাসপোর্ট নিয়ে VTM ব্যবহার করুন। ভিডিওতে POSB কর্মীর সাথে কথা বলা যায়।" },
+        ta: { title: "புதிய போன் எண் அல்லது புதிய பாஸ்போர்ட்", where: "digibank ஆப், அல்லது வீடியோ டெல்லர் இயந்திரம் (VTM)", need: ["digibank லாகின்", "புதிய பாஸ்போர்ட் (மாறியிருந்தால்)"], steps: ["digibank திறந்து More தட்டுங்கள்.", "Update Particulars தட்டுங்கள்.", "மாற்ற வேண்டியதைத் தேர்ந்தெடுங்கள்: மொபைல் எண், முகவரி அல்லது பாஸ்போர்ட்.", "சரிபார்த்து Confirm தட்டுங்கள். முடிந்ததும் SMS வரும்."], tip: "பழைய போன் எண் இல்லையா? பாஸ்போர்ட்டுடன் VTM பயன்படுத்துங்கள். வீடியோவில் POSB ஊழியரிடம் பேசலாம்." },
+        zh: { title: "换了手机号或新护照", where: "digibank App，或视频柜员机（VTM）", need: ["digibank登录", "新护照（如有更换）"], steps: ["打开digibank，点More。", "点Update Particulars。", "选择要更改的内容：手机号、地址或护照。", "核对后点Confirm。完成后会收到短信。"], tip: "旧手机号用不了？带护照去视频柜员机（VTM），可以和POSB职员视频通话。" },
+        my: { title: "ဖုန်းနံပါတ်အသစ် သို့မဟုတ် ပတ်စပို့အသစ်", where: "digibank အက်ပ် သို့မဟုတ် ဗီဒီယိုငွေကိုင်စက် (VTM)", need: ["digibank ဝင်ရောက်ခွင့်", "ပတ်စပို့အသစ် (ပြောင်းထားလျှင်)"], steps: ["digibank ဖွင့်ပြီး More ကိုနှိပ်ပါ။", "Update Particulars ကိုနှိပ်ပါ။", "ပြောင်းလိုသည်ကို ရွေးပါ- ဖုန်းနံပါတ်၊ လိပ်စာ သို့မဟုတ် ပတ်စပို့။", "စစ်ဆေးပြီး Confirm ကိုနှိပ်ပါ။ ပြီးလျှင် SMS ရပါမည်။"], tip: "ဖုန်းနံပါတ်ဟောင်း မရှိတော့လျှင် ပတ်စပို့ယူ၍ VTM ကို သုံးပါ။ POSB ဝန်ထမ်းနှင့် ဗီဒီယိုဖြင့် စကားပြောနိုင်သည်။" } },
+      remit: { icon: "M22 2L11 13 M22 2l-7 20-4-9-9-4z", tint: "#E6EDF8", ink: "#0B2F6B",
+        en: { title: "Send money home", where: "digibank app (DBS Remit)", need: ["digibank login", "Your family's bank details"], steps: ["Open digibank and tap Pay & Transfer.", "Choose Overseas, then add your family as a new recipient (first time only).", "Enter the amount. Check the rate and fee before you send.", "Tap Transfer. Keep the receipt."], tip: "Someone on the phone asks you to send money? Stop. It may be a scam." },
+        bn: { title: "দেশে টাকা পাঠান", where: "digibank অ্যাপ (DBS Remit)", need: ["digibank লগইন", "পরিবারের ব্যাংকের তথ্য"], steps: ["digibank খুলে Pay & Transfer চাপুন।", "Overseas বেছে নিন, তারপর পরিবারকে নতুন প্রাপক হিসেবে যোগ করুন (শুধু প্রথমবার)।", "টাকার পরিমাণ দিন। পাঠানোর আগে রেট ও ফি দেখে নিন।", "Transfer চাপুন। রসিদ রেখে দিন।"], tip: "ফোনে কেউ টাকা পাঠাতে বলছে? থামুন। এটা প্রতারণা হতে পারে।" },
+        ta: { title: "வீட்டுக்கு பணம் அனுப்ப", where: "digibank ஆப் (DBS Remit)", need: ["digibank லாகின்", "குடும்பத்தின் வங்கி விவரங்கள்"], steps: ["digibank திறந்து Pay & Transfer தட்டுங்கள்.", "Overseas தேர்ந்தெடுத்து, குடும்பத்தினரை புதிய பெறுநராகச் சேருங்கள் (முதல் முறை மட்டும்).", "தொகையை உள்ளிடுங்கள். அனுப்பும் முன் விகிதம், கட்டணத்தைப் பாருங்கள்.", "Transfer தட்டுங்கள். ரசீதை வைத்துக்கொள்ளுங்கள்."], tip: "போனில் யாராவது பணம் அனுப்பச் சொல்கிறார்களா? நிறுத்துங்கள். அது மோசடியாக இருக்கலாம்." },
+        zh: { title: "汇款回家", where: "digibank App（DBS Remit）", need: ["digibank登录", "家人的银行资料"], steps: ["打开digibank，点Pay & Transfer。", "选择Overseas，添加家人为新收款人（只需第一次）。", "输入金额。汇款前先看汇率和手续费。", "点Transfer。保存收据。"], tip: "有人打电话叫您汇钱？停！可能是诈骗。" },
+        my: { title: "အိမ်သို့ ငွေပို့ရန်", where: "digibank အက်ပ် (DBS Remit)", need: ["digibank ဝင်ရောက်ခွင့်", "မိသားစု၏ ဘဏ်အချက်အလက်"], steps: ["digibank ဖွင့်ပြီး Pay & Transfer ကိုနှိပ်ပါ။", "Overseas ကိုရွေးပြီး မိသားစုကို လက်ခံသူအသစ်အဖြစ် ထည့်ပါ (ပထမအကြိမ်သာ)။", "ငွေပမာဏ ထည့်ပါ။ မပို့မီ နှုန်းနှင့် အခကြေးငွေ စစ်ပါ။", "Transfer ကိုနှိပ်ပါ။ ပြေစာကို သိမ်းထားပါ။"], tip: "ဖုန်းထဲမှ တစ်စုံတစ်ယောက်က ငွေပို့ခိုင်းနေလား? ရပ်ပါ။ လိမ်လည်မှု ဖြစ်နိုင်သည်။" } },
+      locked: { icon: "M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4", tint: "#FDEBEC", ink: "#B3141D",
+        en: { title: "Account locked or frozen" }, bn: { title: "অ্যাকাউন্ট লক বা ফ্রিজ" }, ta: { title: "கணக்கு லாக் அல்லது முடக்கம்" }, zh: { title: "账户被锁或冻结" }, my: { title: "အကောင့် ပိတ်ခံရ/ရပ်ဆိုင်းခံရ" } }
+    };
+const N = {
+  en: { concept: "Student concept by Ngee Ann Polytechnic students. Not an official POSB website.", s1: "Long queue at the bank?", s1b: "Many people wait a long time, and some are turned away.", s2: "Many problems can be fixed on your phone or at an ATM.", s3: "Choose your problem. Watch a short video in your language. Follow the steps.", s4: "Done. No queue, no day off work.", start: "Find my problem", bPhone: "On your phone", bAtm: "At an ATM", bBranch: "Branch needed", listen: "Listen", stop: "Stop", scamT: "Stay safe from scams", scam: ["POSB will never ask for your PIN or OTP.", "Bank staff will never ask you to move money to keep it safe.", "Do not click links in SMS. Open the digibank app yourself."], freeT: "Free help without the branch", free: ["Video Teller Machine (VTM): talk to POSB staff on a video screen.", "Free digibanking workshops for workers.", "Digi Ambassadors: trained helpers who can show you the app."], shareT: "Help a friend skip the queue", shareB: "Share on WhatsApp", copyB: "Copy link", copied: "Link copied", hours: "Check opening hours before you go." },
+  bn: { concept: "এটি Ngee Ann Polytechnic ছাত্রদের একটি ধারণা। এটি POSB-এর আসল ওয়েবসাইট নয়।", s1: "ব্যাংকে লম্বা লাইন?", s1b: "অনেকে অনেকক্ষণ অপেক্ষা করেন, কেউ কেউ ফিরে যেতে বাধ্য হন।", s2: "অনেক সমস্যা ফোনে বা এটিএম-এ সমাধান করা যায়।", s3: "আপনার সমস্যা বেছে নিন। আপনার ভাষায় ছোট ভিডিও দেখুন। ধাপগুলো মেনে চলুন।", s4: "হয়ে গেছে। লাইন নেই, কাজে ছুটি নিতে হবে না।", start: "আমার সমস্যা খুঁজুন", bPhone: "ফোনে", bAtm: "এটিএম-এ", bBranch: "ব্রাঞ্চে যেতে হবে", listen: "শুনুন", stop: "থামুন", scamT: "প্রতারণা থেকে সাবধান", scam: ["POSB কখনো আপনার PIN বা OTP চাইবে না।", "ব্যাংকের কর্মী কখনো টাকা নিরাপদ রাখতে অন্য কোথাও পাঠাতে বলবে না।", "SMS-এর লিংকে চাপ দেবেন না। নিজে digibank অ্যাপ খুলুন।"], freeT: "ব্রাঞ্চে না গিয়েও বিনামূল্যে সাহায্য", free: ["ভিডিও টেলার মেশিন (VTM): ভিডিওতে POSB কর্মীর সাথে কথা বলুন।", "শ্রমিকদের জন্য বিনামূল্যে digibanking কর্মশালা।", "Digi Ambassador: প্রশিক্ষিত সাহায্যকারী, যারা অ্যাপ দেখিয়ে দেবে।"], shareT: "বন্ধুকে লাইন এড়াতে সাহায্য করুন", shareB: "WhatsApp-এ শেয়ার করুন", copyB: "লিংক কপি করুন", copied: "লিংক কপি হয়েছে", hours: "যাওয়ার আগে খোলার সময় দেখে নিন।" },
+  ta: { concept: "இது Ngee Ann Polytechnic மாணவர்களின் மாதிரி யோசனை. இது POSB-இன் அதிகாரப்பூர்வ இணையதளம் அல்ல.", s1: "வங்கியில் நீண்ட வரிசையா?", s1b: "பலர் நீண்ட நேரம் காத்திருக்கிறார்கள், சிலர் திருப்பி அனுப்பப்படுகிறார்கள்.", s2: "பல பிரச்சனைகளை போனிலோ ATM-லோ தீர்க்கலாம்.", s3: "உங்கள் பிரச்சனையைத் தேர்ந்தெடுங்கள். உங்கள் மொழியில் சிறிய வீடியோவைப் பாருங்கள். படிகளைப் பின்பற்றுங்கள்.", s4: "முடிந்தது. வரிசை இல்லை, வேலைக்கு விடுப்பு இல்லை.", start: "என் பிரச்சனையைக் கண்டுபிடி", bPhone: "போனில்", bAtm: "ATM-ல்", bBranch: "கிளைக்கு வர வேண்டும்", listen: "கேளுங்கள்", stop: "நிறுத்து", scamT: "மோசடியிலிருந்து பாதுகாப்பாக இருங்கள்", scam: ["POSB உங்கள் PIN அல்லது OTP-ஐ ஒருபோதும் கேட்காது.", "பணத்தைப் பாதுகாப்பாக வைக்க வேறு இடத்திற்கு மாற்றச் சொல்லி வங்கி ஊழியர் ஒருபோதும் கேட்க மாட்டார்.", "SMS-இல் வரும் லிங்கைத் தொடாதீர்கள். digibank ஆப்பை நீங்களே திறங்கள்."], freeT: "கிளைக்கு வராமலே இலவச உதவி", free: ["வீடியோ டெல்லர் மெஷின் (VTM): வீடியோ திரையில் POSB ஊழியருடன் பேசுங்கள்.", "தொழிலாளர்களுக்கான இலவச digibanking பயிற்சி வகுப்புகள்.", "Digi Ambassadors: ஆப்பைக் காட்டித் தரும் பயிற்சி பெற்ற உதவியாளர்கள்."], shareT: "நண்பர் வரிசையைத் தவிர்க்க உதவுங்கள்", shareB: "WhatsApp-இல் பகிருங்கள்", copyB: "லிங்கை நகலெடு", copied: "லிங்க் நகலெடுக்கப்பட்டது", hours: "வருவதற்கு முன் திறந்திருக்கும் நேரத்தைப் பாருங்கள்." },
+  zh: { concept: "这是义安理工学院学生的概念作品，不是POSB官方网站。", s1: "银行排长队？", s1b: "很多人要等很久，有些人还被请回去。", s2: "很多问题用手机或提款机就能解决。", s3: "选择您的问题，看一段母语短视频，按步骤操作。", s4: "搞定！不用排队，不用请假。", start: "找我的问题", bPhone: "用手机", bAtm: "在提款机", bBranch: "需要去分行", listen: "听语音", stop: "停止", scamT: "小心诈骗", scam: ["POSB绝不会向您索取PIN或OTP。", "银行职员绝不会叫您把钱转到别处“保管”。", "不要点击短信里的链接，请自己打开digibank App。"], freeT: "不用去分行的免费帮助", free: ["视频柜员机（VTM）：通过视频和POSB职员对话。", "为劳工开设的免费数码银行讲座。", "数码大使：受过培训的帮手，可以教您用App。"], shareT: "帮朋友省去排队", shareB: "分享到WhatsApp", copyB: "复制链接", copied: "链接已复制", hours: "出发前请先查看营业时间。" },
+  my: { concept: "ဤသည်မှာ Ngee Ann Polytechnic ကျောင်းသားများ၏ စိတ်ကူးပုံစံဖြစ်သည်။ POSB ၏ တရားဝင်ဝက်ဘ်ဆိုက် မဟုတ်ပါ။", s1: "ဘဏ်မှာ တန်းစီရတာ ရှည်နေလား?", s1b: "လူအများ အကြာကြီး စောင့်ရပြီး တချို့ ပြန်လှည့်ရသည်။", s2: "ပြဿနာအများစုကို ဖုန်း သို့မဟုတ် ATM ဖြင့် ဖြေရှင်းနိုင်သည်။", s3: "သင့်ပြဿနာကို ရွေးပါ။ သင့်ဘာသာဖြင့် ဗီဒီယိုတို ကြည့်ပါ။ အဆင့်များအတိုင်း လုပ်ပါ။", s4: "ပြီးပါပြီ။ တန်းစီစရာမလို၊ အလုပ်ခွင့်ယူစရာမလို။", start: "ကျွန်ုပ်၏ ပြဿနာ ရှာပါ", bPhone: "ဖုန်းဖြင့်", bAtm: "ATM တွင်", bBranch: "ဘဏ်ခွဲသို့ လာရန်", listen: "နားထောင်ပါ", stop: "ရပ်ပါ", scamT: "လိမ်လည်မှုမှ သတိထားပါ", scam: ["POSB သည် သင့် PIN သို့မဟုတ် OTP ကို ဘယ်တော့မှ မမေးပါ။", "ဘဏ်ဝန်ထမ်းသည် ငွေကို လုံခြုံအောင် အခြားနေရာသို့ လွှဲခိုင်းမည် မဟုတ်ပါ။", "SMS ထဲက link များကို မနှိပ်ပါနှင့်။ digibank အက်ပ်ကို ကိုယ်တိုင်ဖွင့်ပါ။"], freeT: "ဘဏ်ခွဲမသွားဘဲ အခမဲ့ အကူအညီ", free: ["ဗီဒီယို တယ်လာစက် (VTM): ဗီဒီယိုဖြင့် POSB ဝန်ထမ်းနှင့် စကားပြောပါ။", "အလုပ်သမားများအတွက် အခမဲ့ digibanking သင်တန်းများ။", "Digi Ambassador များ: အက်ပ်သုံးပုံ ပြပေးမည့် လေ့ကျင့်ထားသော အကူများ။"], shareT: "သူငယ်ချင်းကို တန်းစီခြင်းမှ ကူညီပါ", shareB: "WhatsApp တွင် မျှဝေပါ", copyB: "Link ကူးယူပါ", copied: "Link ကူးယူပြီးပါပြီ", hours: "မသွားခင် ဖွင့်ချိန်ကို စစ်ပါ။" }
+};
+
+const L = [
+  { id: "en", native: "English", en: "English", voice: "en" },
+  { id: "bn", native: "বাংলা", en: "Bengali", voice: "bn" },
+  { id: "ta", native: "தமிழ்", en: "Tamil", voice: "ta" },
+  { id: "zh", native: "中文", en: "Chinese", voice: "zh" },
+  { id: "my", native: "မြန်မာ", en: "Burmese", voice: "my" }
+];
+const MODE = { activate: "atm", replace: "phone", login: "phone", update: "phone", remit: "phone", locked: "branch" };
+const REASONS = [["Activate or replace card", 14, 1], ["Cannot log in to digibank", 5, 1], ["Cannot transfer money", 5, 1], ["Open or close account", 5, 0], ["Update personal details", 3, 1], ["Lost or damaged card", 2, 1], ["Account blocked", 1, 0]];
+const CHANNELS = [["Facebook", 18], ["TikTok", 14], ["WhatsApp groups", 13], ["YouTube", 12], ["Friends or co-workers", 7]];
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const ICON = {
+  phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
+  atm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4"/></svg>',
+  branch: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg>'
+};
+let st = { lang: "en", task: null, fb: null, step: 0 };
+const tx = () => ({ ...T.en, ...N.en, ...T[st.lang], ...N[st.lang] });
+
+
+function render() {
+  const t = tx();
+  document.documentElement.lang = st.lang === "zh" ? "zh-Hans" : st.lang;
+  document.querySelectorAll("[data-t]").forEach((el) => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+  $("langs").innerHTML = L.map((l) => `<button type="button" data-l="${l.id}" aria-pressed="${l.id === st.lang}">${esc(l.native)}${l.id !== "en" ? `<small>${esc(l.en)}</small>` : ""}</button>`).join("");
+  $("tasklist").innerHTML = Object.keys(K).map((id) => { const m = MODE[id], k = K[id]; return `<button type="button" class="task" data-k="${id}"><span class="ico" style="background:${m === "branch" ? "light-dark(#ffe3df,#3d1510)" : ""}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${m === "branch" ? "#f0452f" : "#1f4fd8"}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${k.icon}"/></svg></span><span><b>${esc(k[st.lang].title)}</b><span class="tag ${m}">${ICON[m]}${esc(t[m === "phone" ? "bPhone" : m === "atm" ? "bAtm" : "bBranch"])}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="opacity:.5"><path d="M9 6l6 6-6 6"/></svg></button>`; }).join("");
+  $("scam").innerHTML = t.scam.map((s) => `<li><span>${esc(s)}</span></li>`).join("");
+  $("free").innerHTML = t.free.map((s) => `<li>${esc(s)}</li>`).join("");
+  $("blist").innerHTML = t.branchL.map((s) => `<li>${esc(s)}</li>`).join("");
+  $("wa").href = "https://wa.me/?text=" + encodeURIComponent(t.title + " – " + t.sub + " " + link());
+  detail();
+  window.claude?.hot?.snapshot?.(() => st);
+}
+
+function link(task) {
+  const base = location.href.split("#")[0];
+  return base + "#" + st.lang + (task ? "-" + task : "");
+}
+
+function fbHtml() {
+  const t = tx();
+  return st.fb === "yes" ? `<p class="ok">${esc(t.thanks)}</p>` : st.fb === "no" ? `<a class="cta" href="tel:18003396666">${esc(t.call)}</a><p style="margin:10px 0 0;color:var(--mute)">1800 339 6666 · ${esc(t.bring)}</p>` : `<p>${esc(t.solved)}</p><div class="row"><button type="button" class="btn y" data-fb="yes">${esc(t.yes)}</button><button type="button" class="btn n2" data-fb="no">${esc(t.no)}</button></div>`;
+}
+
+function detail() {
+  const sh = $("sheet");
+  if (!st.task || !K[st.task]) { sh.classList.remove("open"); document.body.style.overflow = ""; return; }
+  const t = tx(), id = st.task, k = K[id][st.lang], m = MODE[id];
+  sh.classList.add("open"); document.body.style.overflow = "hidden";
+  if (m === "branch") {
+    $("detail").innerHTML = `<h2 id="dt">${esc(k.title)}</h2><span class="tag branch" style="justify-self:start">${ICON.branch}${esc(t.bBranch)}</span><p style="margin:0">${esc(t.branchIntro)}</p><a class="cta" href="tel:18003396666">${esc(t.call)}</a><p style="margin:-8px 0 0;text-align:center;color:var(--mute)">1800 339 6666</p><div class="where"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2"/></svg><div><b>POSB Kaki Bukit (Recreation Centre)</b><small>${esc(t.hours)}</small><small style="font-weight:700;color:var(--ink)">${esc(t.bring)}</small></div></div><div class="warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M12 8v5M12 16.5v.01"/></svg><span>${esc(t.safety)}</span></div>`;
+  } else {
+    const n = k.steps.length;
+    $("detail").innerHTML = `<h2 id="dt">${esc(k.title)}</h2>
+<div class="video"><svg class="bg" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="400" fill="#1f4fd8"/><circle cx="250" cy="60" r="120" fill="#2a5bea"/><circle cx="40" cy="380" r="140" fill="#1640b8"/></svg><div class="play"><span class="c"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><b>${esc(t.watch)}</b><small>${esc(t.videoNote)}</small></div><span class="note" lang="en">Concept: AI explainer clip goes here (screen recording, native AI voiceover, subtitles)</span></div>
+<div class="where">${ICON[m]}<div><small>${esc(t.whereT)}</small><b>${esc(k.where)}</b></div></div>
+<div><h3 style="font-size:20px;margin-bottom:10px">${esc(t.needT)}</h3><ul class="need">${k.need.map((x, i) => `<li><label><input type="checkbox" id="need-${id}-${i}"><span>${esc(x)}</span></label></li>`).join("")}</ul></div>
+<div><div class="stepbar"><h3>${esc(t.stepsT)}</h3><button type="button" class="listen" id="listen" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>${esc(t.listen)}</span></button></div>
+<div class="steps" id="steps">${k.steps.map((s, i) => `<div class="step${i === n - 1 ? " last" : ""}" data-i="${i}"><span class="n">${i + 1} / ${n}</span><p>${esc(s)}</p></div>`).join("")}</div>
+<div class="dots"><div class="d" id="dots">${k.steps.map((_, i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("")}</div><div class="nav"><button type="button" id="prev" aria-label="Previous step"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="next" aria-label="Next step"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>
+<div class="tip"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg><span>${esc(k.tip)}</span></div>
+<div class="warn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M12 8v5M12 16.5v.01"/></svg><span>${esc(t.safety)}</span></div>`;
+  }
+  $("detail").insertAdjacentHTML("beforeend", `<div class="fb" id="fb">${fbHtml()}</div>`);
+  const sc = $("steps");
+  if (sc) {
+    const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > .6) { const i = +e.target.dataset.i; st.step = i; [...$("dots").children].forEach((d, j) => d.classList.toggle("on", j === i)); } }), { root: sc, threshold: [.6] });
+    sc.querySelectorAll(".step").forEach((s) => io2.observe(s));
+  }
+  if (!speech.ok) $("listen")?.classList.add("hidden");
+}
+
+function go(i) { const sc = $("steps"); if (!sc) return; const n = sc.children.length; i = Math.max(0, Math.min(n - 1, i)); sc.children[i].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" }); }
+
+const speech = { ok: "speechSynthesis" in window, on: false };
+function voiceFor(lang) { try { return speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith(lang)); } catch (e) { return null; } }
+function speak() {
+  const btn = $("listen"); if (!btn) return;
+  try {
+    if (speech.on) { speechSynthesis.cancel(); speech.on = false; btn.setAttribute("aria-pressed", "false"); btn.querySelector("span").textContent = tx().listen; return; }
+    const k = K[st.task][st.lang], lc = L.find((l) => l.id === st.lang).voice;
+    const parts = [k.title, ...k.steps.map((s, i) => (i + 1) + ". " + s), k.tip];
+    const v = voiceFor(lc);
+    speechSynthesis.cancel();
+    parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p); u.lang = v ? v.lang : lc; if (v) u.voice = v; u.rate = .92; if (i > 0 && i <= k.steps.length) u.onstart = () => go(i - 1); if (i === parts.length - 1) u.onend = () => { speech.on = false; btn.setAttribute("aria-pressed", "false"); btn.querySelector("span").textContent = tx().listen; }; speechSynthesis.speak(u); });
+    speech.on = true; btn.setAttribute("aria-pressed", "true"); btn.querySelector("span").textContent = tx().stop;
+  } catch (e) { btn.classList.add("hidden"); }
+}
+
+function open(task) { st.task = task; st.fb = null; st.step = 0; stopSpeech(); setHash(); render(); $("panel").scrollTop = 0; $("back").focus(); }
+function close() { const was = st.task; st.task = null; st.fb = null; stopSpeech(); setHash(); render(); const b = document.querySelector(`[data-k="${was}"]`); b?.focus(); }
+function stopSpeech() { try { if (speech.on) speechSynthesis.cancel(); } catch (e) {} speech.on = false; }
+function setHash() { const h = st.lang + (st.task ? "-" + st.task : ""); if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) {} } }
+function readHash() {
+  const h = location.hash.slice(1).toLowerCase(); if (!h) return;
+  const [a, b] = h.split("-");
+  if (L.some((l) => l.id === a)) { st.lang = a; if (b && K[b]) st.task = b; else if (!b) st.task = null; }
+  else if (K[a]) st.task = a;
+}
+function counts() { const c = store.get("whp-fb", { yes: 0, no: 0 }); $("cnt").textContent = `${c.yes} solved, ${c.no} needed help`; }
+
+document.addEventListener("click", (e) => {
+  const l = e.target.closest("[data-l]"); if (l) { st.lang = l.dataset.l; store.set("whp-lang", st.lang); stopSpeech(); setHash(); render(); return; }
+  const k = e.target.closest("[data-k]"); if (k) { open(k.dataset.k); return; }
+  const f = e.target.closest("[data-fb]"); if (f) { st.fb = f.dataset.fb; const c = store.get("whp-fb", { yes: 0, no: 0 }); c[st.fb]++; store.set("whp-fb", c); counts(); $("fb").innerHTML = fbHtml(); return; }
+  if (e.target.closest("#back")) { close(); return; }
+  if (e.target.closest("#prev")) { go(st.step - 1); return; }
+  if (e.target.closest("#next")) { go(st.step + 1); return; }
+  if (e.target.closest("#listen")) { speak(); return; }
+  if (e.target.closest("#copy") || e.target.closest("#share2")) {
+    const url = link(st.task), t = tx();
+    const done = () => { $("toast").textContent = t.copied; if (st.task) { const b = $("share2"); b.setAttribute("aria-label", t.copied); } };
+    try { navigator.clipboard.writeText(url).then(done, () => { $("toast").textContent = url; }); } catch (err) { $("toast").textContent = url; }
+    if (e.target.closest("#share2")) { const msg = document.createElement("p"); msg.className = "ok"; msg.textContent = t.copied; msg.setAttribute("role", "status"); $("detail").prepend(msg); setTimeout(() => msg.remove(), 2200); }
+    return;
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (!st.task) return;
+  if (e.key === "Escape") close();
+  if (e.key === "ArrowRight") go(st.step + 1);
+  if (e.key === "ArrowLeft") go(st.step - 1);
+});
+window.addEventListener("hashchange", () => { readHash(); render(); });
+
+
+function start(d) {
+  st.lang = store.get("whp-lang", "en");
+  if (d && d.lang) st = { ...st, ...d };
+  readHash();
+  if (!T[st.lang]) st.lang = "en";
+  counts();
+  $("ex1").textContent = "#bn-activate"; $("ex2").textContent = "#zh-replace";
+  render();
+  if (speech.ok) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) { speech.ok = false; } }
+}
+const R = [["bars", REASONS, 28], ["bars2", CHANNELS, 26]];
+R.forEach(([id, rows, nn]) => { $(id).innerHTML = rows.map((r) => `<div class="bar${r[2] ? " hot" : ""}"><span>${esc(r[0])}<i style="width:${(r[1] / nn * 100).toFixed(1)}%"></i></span><em>${Math.round(r[1] / nn * 100)}%</em></div>`).join(""); });
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
